@@ -1,11 +1,10 @@
- import os
+import os
 import requests
 from flask import Flask, request
 
 app = Flask(__name__)
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
-
 
 def send_message(chat_id, text):
     if not BOT_TOKEN:
