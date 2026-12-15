@@ -34,7 +34,9 @@ def ask_groq(user_text):
             timeout=40
         )
 
-        response.raise_for_status()
+        if response.status_code != 200:
+    print("Groq error details:", response.status_code, response.text)
+response.raise_for_status()
         return response.json()["choices"][0]["message"]["content"]
 
     except Exception as error:
