@@ -43,25 +43,21 @@ def ask_groq(user_text):
         print("Groq error:", str(error))
         return "Извините, AI временно недоступен. Попробуйте позже."
 
-
-
 def send_message(chat_id, text):
     if not BOT_TOKEN:
         return
 
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-
     max_length = 4000
 
     for i in range(0, len(text), max_length):
-        part = text[i:i + max_length]
-
         requests.post(
             url,
-            json={"chat_id": chat_id, "text": part},
+            json={
+                "chat_id": chat_id,
+                "text": text[i:i + max_length]
+            },
             timeout=15
-        )
-
         )
 
 
