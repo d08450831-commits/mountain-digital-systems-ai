@@ -99,7 +99,7 @@ def telegram_webhook():
 Опишите свою задачу, и я помогу вам пошагово.
 
 Mountain Digital Systems — технологии, цифровые решения и автоматизация."""
-        elif text == "/myid":
+    elif text == "/myid":
         reply = f"Ваш Telegram ID: {chat_id}"
 
     elif text == "/help":
