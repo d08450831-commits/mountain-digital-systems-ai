@@ -60,8 +60,7 @@ def send_message(chat_id, text):
             timeout=15
         )
 
-
-
+    
 @app.route("/")
 def home():
     return "MOUNTAIN DIGITAL SYSTEMS AI is running!"
@@ -84,7 +83,7 @@ def telegram_webhook():
     if not chat_id or not text:
         return "OK"
 
-    if text == "/start":
+        if text == "/start":
         reply = """Привет! Я — ваш цифровой помощник Mountain Digital Systems.
 
 МОИ ОСНОВНЫЕ НАПРАВЛЕНИЯ:
@@ -105,7 +104,8 @@ Mountain Digital Systems — технологии, цифровые решени
     elif text == "/help":
         reply = "Доступные команды: /start, /services, /about, /contact, /help"
 
-    reply = """НАШИ УСЛУГИ — MOUNTAIN DIGITAL SYSTEMS
+    elif text == "/services":
+        reply = """НАШИ УСЛУГИ — MOUNTAIN DIGITAL SYSTEMS
 
 1. Разработка программного обеспечения.
 2. Создание и настройка AI-ботов.
@@ -113,9 +113,7 @@ Mountain Digital Systems — технологии, цифровые решени
 4. Работа с базами данных.
 5. Техническая поддержка и диагностика.
 6. Консультации по цифровым технологиям.
-7. Внедрение решений на основе искусственного интеллекта.
-
-Опишите вашу задачу, и мы предложим подходящее цифровое решение."""
+7. Внедрение решений на основе искусственного интеллекта."""
 
     elif text == "/about":
         reply = "MOUNTAIN DIGITAL SYSTEMS AI — проект цифровых технологий и автоматизации."
