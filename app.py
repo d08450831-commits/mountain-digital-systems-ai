@@ -6,6 +6,40 @@ app = Flask(__name__)
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+def ask_groq(user_text):
+    if not GROQ_API_KEY:
+        return "Искусственный интеллект пока не настроен."
+
+    try:
+        response = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {GROQ_API_KEY}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": "llama-3.3-70b-versatile",
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "Ты русскоязычный AI-помощник Mountain Digital Systems. Отвечай понятно, профессионально и не выдумывай технические данные."
+                    },
+                    {
+                        "role": "user",
+                        "content": user_text
+                    }
+                ],
+                "max_tokens": 700
+            },
+            timeout=40
+        )
+
+        response.raise_for_status()
+        return response.json()["choices"][0]["message"]["content"]
+
+    except Exception as error:
+        print("Groq error:", str(error))
+        return "Извините, AI временно недоступен. Попробуйте позже."
 def send_message(chat_id, text):
     if not BOT_TOKEN:
         return
@@ -58,7 +92,7 @@ def telegram_webhook():
     elif text == "/contact":
         reply = "Связаться с нами можно через этот Telegram-бот."
     else:
-        reply = "Пока я отвечаю на команды. Напишите /help."
+        reply = ask_groq(text)
 
     send_message(chat_id, reply)
     return "OK"
