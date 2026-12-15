@@ -33,15 +33,17 @@ def ask_groq(user_text):
             },
             timeout=40
         )
-
         if response.status_code != 200:
-    print("Groq error details:", response.status_code, response.text)
-response.raise_for_status()
+            print("Groq error details:", response.status_code, response.text)
+
+        response.raise_for_status()
         return response.json()["choices"][0]["message"]["content"]
 
     except Exception as error:
         print("Groq error:", str(error))
         return "Извините, AI временно недоступен. Попробуйте позже."
+
+
 def send_message(chat_id, text):
     if not BOT_TOKEN:
         return
