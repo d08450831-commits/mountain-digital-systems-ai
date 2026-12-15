@@ -5,7 +5,7 @@ from flask import Flask, request
 app = Flask(__name__)
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
-
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 def send_message(chat_id, text):
     if not BOT_TOKEN:
         return
