@@ -79,9 +79,9 @@ def telegram_webhook():
     
     chat_id = message.get("chat", {}).get("id")
     text = message.get("text", "").strip()
-
     if not chat_id or not text:
         return "OK"
+        
     if text == "/start":
         reply = """Привет! Я — ваш цифровой помощник Mountain Digital Systems.
 
@@ -99,13 +99,14 @@ def telegram_webhook():
 Опишите свою задачу, и я помогу вам пошагово.
 
 Mountain Digital Systems — технологии, цифровые решения и автоматизация."""
+        elif text == "/myid":
+        reply = f"Ваш Telegram ID: {chat_id}"
 
     elif text == "/help":
-        reply = "Доступные команды: /start, /services, /about, /contact, /help"
+        reply = "Доступные команды: /start, /services, /about, /contact, /help, /myid"
 
     elif text == "/services":
         reply = """НАШИ УСЛУГИ — MOUNTAIN DIGITAL SYSTEMS
-
 1. Разработка программного обеспечения.
 2. Создание и настройка AI-ботов.
 3. Автоматизация бизнес-процессов.
