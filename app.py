@@ -72,13 +72,14 @@ def telegram_webhook():
     data = request.get_json(silent=True) or {}
     message = data.get("message", {})
 
+    
     chat_id = message.get("chat", {}).get("id")
     text = message.get("text", "").strip()
 
     if not chat_id or not text:
         return "OK"
 
-        if text == "/start":
+    if text == "/start":
         reply = """Привет! Я — ваш цифровой помощник Mountain Digital Systems.
 
 МОИ ОСНОВНЫЕ НАПРАВЛЕНИЯ:
@@ -95,19 +96,19 @@ def telegram_webhook():
 Опишите свою задачу, и я помогу вам пошагово.
 
 Mountain Digital Systems — технологии, цифровые решения и автоматизация."""
-            "/services — наши услуги\n"
-            "/about — о проекте\n"
-            "/contact — контакты\n"
-            "/help — помощь"
-        )
+
     elif text == "/help":
         reply = "Доступные команды: /start, /services, /about, /contact, /help"
+
     elif text == "/services":
         reply = "Мы предлагаем цифровые решения, автоматизацию и AI-сервисы."
+
     elif text == "/about":
         reply = "MOUNTAIN DIGITAL SYSTEMS AI — проект цифровых технологий и автоматизации."
+
     elif text == "/contact":
         reply = "Связаться с нами можно через этот Telegram-бот."
+
     else:
         reply = ask_groq(text)
 
