@@ -82,8 +82,7 @@ def telegram_webhook():
 
     if not chat_id or not text:
         return "OK"
-
-        if text == "/start":
+    if text == "/start":
         reply = """Привет! Я — ваш цифровой помощник Mountain Digital Systems.
 
 МОИ ОСНОВНЫЕ НАПРАВЛЕНИЯ:
