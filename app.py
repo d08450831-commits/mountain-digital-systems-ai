@@ -44,12 +44,13 @@ def ask_groq(user_text):
         return "Извините, AI временно недоступен. Попробуйте позже."
 
 
+
 def send_message(chat_id, text):
     if not BOT_TOKEN:
         return
-url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
-    # Разбиваем длинный текст на части
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+
     max_length = 4000
 
     for i in range(0, len(text), max_length):
@@ -59,6 +60,8 @@ url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
             url,
             json={"chat_id": chat_id, "text": part},
             timeout=15
+        )
+
         )
 
 
