@@ -81,9 +81,11 @@ def telegram_webhook():
     
     chat_id = message.get("chat", {}).get("id")
     text = message.get("text", "").strip()
+
     if not chat_id or not text:
         return "OK"
-         if text == "/cancel":
+
+    if text == "/cancel":
         user_requests.pop(chat_id, None)
         reply = "Оформление заявки отменено."
 
@@ -102,7 +104,7 @@ def telegram_webhook():
         elif current["step"] == "contact":
             current["contact"] = text
             current["step"] = "task"
-            reply = "Опишите, пожалуйста, какую услугу или решение вы ищете."
+            reply = "Опишите, какую услугу или решение вы ищете."
 
         elif current["step"] == "task":
             current["task"] = text
@@ -119,7 +121,8 @@ def telegram_webhook():
                 send_message(OWNER_CHAT_ID, application)
 
             user_requests.pop(chat_id, None)
-            reply = "Спасибо! Ваша заявка принята. Мы рассмотрим её и свяжемся с вами."   
+            reply = "Спасибо! Ваша заявка принята. Мы рассмотрим её и свяжемся с вами."
+
     elif text == "/start":
         reply = """Привет! Я — ваш цифровой помощник Mountain Digital Systems.
 
@@ -137,6 +140,7 @@ def telegram_webhook():
 Опишите свою задачу, и я помогу вам пошагово.
 
 Mountain Digital Systems — технологии, цифровые решения и автоматизация."""
+
     elif text == "/myid":
         reply = f"Ваш Telegram ID: {chat_id}"
 
