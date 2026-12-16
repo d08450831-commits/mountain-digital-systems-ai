@@ -5,6 +5,8 @@ from flask import Flask, request
 app = Flask(__name__)
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+OWNER_CHAT_ID = os.environ.get("OWNER_CHAT_ID")
+user_requests = {}
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 def ask_groq(user_text):
     if not GROQ_API_KEY:
