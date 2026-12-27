@@ -241,7 +241,14 @@ Mountain Digital Systems — проект в сфере цифровых тех�
 
 
 # ---------- TELEGRAM ----------
+@app.route("/")
+def home():
+    return "MOUNTAIN DIGITAL SYSTEMS AI is running!"
 
+
+@app.route("/health")
+def health():
+    return "OK"
 def send_message(chat_id, text):
     if not BOT_TOKEN:
         print("TELEGRAM_BOT_TOKEN is missing")
