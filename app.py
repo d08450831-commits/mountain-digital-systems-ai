@@ -265,15 +265,6 @@ def send_message(chat_id, text):
             print("Telegram send error:", str(error))
 
 
-@app.route("/")
-def home():
-    return "MOUNTAIN DIGITAL SYSTEMS AI is running!"
-
-
-@app.route("/health")
-def health():
-    return "OK"
-
 
 @app.route("/telegram-webhook", methods=["POST"])
 def telegram_webhook():
@@ -327,10 +318,9 @@ Mountain Digital Systems — технологии, цифровые решени
 4. Работа с базами данных.
 5. Техническая поддержка и диагностика.
 6. Консультации по цифровым технологиям.
-7. Внедрение решений на основе искусственного интеллекта.
-8. Цифровизация горнодобывающих предприятий.
+7. Внедрение решений на основе ИИ.
+8. Цифровые решения для предприятий.
 9. Анализ производственных данных.
-10. Автоматизация промышленного оборудования.
 
 Опишите вашу задачу — мы поможем подобрать решение."""
 
@@ -355,35 +345,32 @@ Mountain Digital Systems — технологии, цифровые решени
 
             elif current["step"] == "task":
                 current["task"] = text
-
                 saved = save_application(chat_id, current)
 
-                application = (
-                    "НОВАЯ ЗАЯВКА — MOUNTAIN DIGITAL SYSTEMS\n\n"
-                    f"Имя: {current['name']}\n"
-                    f"Контакт: {current['contact']}\n"
-                    f"Задача: {current['task']}\n"
-                    f"Telegram ID клиента: {chat_id}\n"
-                    f"Сохранение в PostgreSQL: {'Успешно' if saved else 'ОШИБКА'}"
-                
-                if OWNER_CHAT_ID:
-                    send_message(OWNER_CHAT_ID, application)
+                if saved:
+                    application = (
+                        "НОВАЯ ЗАЯВКА — MOUNTAIN DIGITAL SYSTEMS\n\n"
+                        f"Имя: {current['name']}\n"
+                        f"Контакт: {current['contact']}\n"
+                        f"Задача: {current['task']}\n"
+                        f"Telegram ID клиента: {chat_id}\n"
+                        "Сохранение в PostgreSQL: Успешно"
+                    )
 
-                                application = (
-                    "НОВАЯ ЗАЯВКА — MOUNTAIN DIGITAL SYSTEMS\n\n"
-                    f"Имя: {current['name']}\n"
-                    f"Контакт: {current['contact']}\n"
-                    f"Задача: {current['task']}\n"
-                    f"Telegram ID клиента: {chat_id}\n"
-                    f"Сохранение в PostgreSQL: {'Успешно' if saved else 'ОШИБКА'}"
-                )
+                    if OWNER_CHAT_ID:
+                        send_message(OWNER_CHAT_ID, application)
+                    else:
+                        print("OWNER_CHAT_ID is missing")
 
-                if OWNER_CHAT_ID:
-                    send_message(OWNER_CHAT_ID, application)
+                    delete_session(chat_id)
+                    reply = "Спасибо! Ваша заявка сохранена. Мы получили её и рассмотрим."
 
+                else:
+                    save_session(chat_id, current)
+                    reply = "Не удалось сохранить заявку. Попробуйте отправить описание задачи ещё раз."
 
-if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 10000))
-    )
+        else:
+            reply = ask_groq(text)
+
+    send_message(chat_id, reply)
+    return "OK"
